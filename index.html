@@ -55,6 +55,10 @@
       border: 1px solid var(--border); background: #0f0f0f; color: var(--text); font-size: 13px;
     }
     input:focus, select:focus { outline: none; border-color: var(--lime); }
+    .field-label {
+      display: block; color: var(--muted); font-size: 11px;
+      margin: 0 0 6px 3px; font-weight: 700;
+    }
 
     .app-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -235,6 +239,20 @@
       </div>
       <input id="authName" type="text" placeholder="Full Name" style="display: none;" />
       <input id="authContact" type="text" placeholder="Phone Number or Email" />
+
+      <!-- Emergency contact: shown only when a commuter creates a new account -->
+      <div id="emergencyContactField" style="display: none;">
+        <label class="field-label" for="authEmergencyContact">Emergency Contact Number</label>
+        <input
+          id="authEmergencyContact"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel"
+          placeholder="Enter emergency contact number"
+          maxlength="10"
+        />
+      </div>
+
       <div id="saarthiFields" style="display: none;">
         <select id="authMode">
           <option value="Saarthi Moto">Saarthi Moto (Bike)</option>
@@ -390,6 +408,10 @@
             </div>
           </div>
           <div style="padding-top:12px; font-size:13px; font-weight:700;">⭐ 4.85 <span style="color:var(--muted); font-weight:500;">My Rating</span></div>
+          <div style="padding-top:10px; font-size:12px;">
+            <span style="color:var(--muted);">Emergency Contact:</span>
+            <strong id="profileEmergencyContact" style="color:var(--lime);">Not added</strong>
+          </div>
         </div>
 
         <div class="profile-menu-item" onclick="switchTab('wallet')"><span>💳 Payment & Wallet</span><span>›</span></div>
@@ -552,12 +574,20 @@
       });
     }
 
+    function updateSignupFields() {
+      document.getElementById("saarthiFields").style.display =
+        (isSignup && selectedRole === "saarthi") ? "block" : "none";
+
+      document.getElementById("emergencyContactField").style.display =
+        (isSignup && selectedRole === "commuter") ? "block" : "none";
+    }
+
     document.querySelectorAll(".role-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".role-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         selectedRole = tab.dataset.role;
-        document.getElementById("saarthiFields").style.display = (isSignup && selectedRole === "saarthi") ? "block" : "none";
+        updateSignupFields();
       });
     });
 
@@ -565,7 +595,7 @@
       e.preventDefault();
       isSignup = !isSignup;
       document.getElementById("authName").style.display = isSignup ? "block" : "none";
-      document.getElementById("saarthiFields").style.display = (isSignup && selectedRole === "saarthi") ? "block" : "none";
+      updateSignupFields();
       document.getElementById("authBtn").textContent = isSignup ? "Create Account" : "Continue";
       document.getElementById("toggleText").textContent = isSignup ? "Already have an account?" : "New to Saarthi?";
       document.getElementById("toggleAuth").textContent = isSignup ? "Log In" : "Create Account";
@@ -577,11 +607,35 @@
       const contact = document.getElementById("authContact").value.trim();
       const mode = document.getElementById("authMode").value;
       const vehicle = document.getElementById("authVehicle").value.trim();
+      const emergencyContact = document.getElementById("authEmergencyContact").value.trim();
+
+      const authError = document.getElementById("authError");
+      authError.style.display = "none";
+
+      if (isSignup && selectedRole === "commuter") {
+        if (!/^\\d{10}$/.test(emergencyContact)) {
+          authError.textContent = "Please enter a valid 10-digit emergency contact number.";
+          authError.style.display = "block";
+          return;
+        }
+        if (emergencyContact === contact) {
+          authError.textContent = "Emergency contact must be different from your login contact.";
+          authError.style.display = "block";
+          return;
+        }
+      }
 
       const res = await fetch(isSignup ? "/api/signup" : "/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, contact, role: selectedRole, mode, vehicle }),
+        body: JSON.stringify({
+          name,
+          contact,
+          role: selectedRole,
+          mode,
+          vehicle,
+          emergency_contact: (isSignup && selectedRole === "commuter") ? emergencyContact : null
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -606,6 +660,8 @@
         document.getElementById("bookingScreen").style.display = "block";
         document.getElementById("profileName").textContent = user.name;
         document.getElementById("profileContact").textContent = user.contact;
+        document.getElementById("profileEmergencyContact").textContent =
+          user.emergency_contact || "Not added";
         document.getElementById("profileAvatar").textContent = user.name[0].toUpperCase();
         updateWalletUI(user.wallet ?? 346);
         renderPlaces();
