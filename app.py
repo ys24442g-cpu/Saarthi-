@@ -6,9 +6,15 @@ from ai_engine import match_driver, predict_trip
 
 app = Flask(__name__)
 
-BASE_DIR = os.path.dirname(__file__)
-FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "saarthi.db")
+
+if os.path.exists(os.path.join(BASE_DIR, "index.html")):
+    FRONTEND_DIR = BASE_DIR
+elif os.path.exists(os.path.join(BASE_DIR, "frontend", "index.html")):
+    FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
+else:
+    FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
 
 
 def get_db():
@@ -72,7 +78,6 @@ def init_db():
             except sqlite3.OperationalError:
                 pass
 
-        # Seed initial online Saarthis on Indore map if drivers table is empty
         count = conn.execute("SELECT COUNT(*) FROM drivers").fetchone()[0]
         if count == 0:
             seed_drivers = [
