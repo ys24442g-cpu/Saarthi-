@@ -39,19 +39,19 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
-    .auth-wrap { padding: 28px 22px; }
+    .auth-wrap { padding: 26px 22px; }
     .brand { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: var(--accent); }
-    .tagline { font-size: 13px; color: var(--muted); margin: 4px 0 18px; }
+    .tagline { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
 
-    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .role-tab {
-      padding: 10px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; cursor: pointer;
+      padding: 9px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer;
     }
     .role-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(0, 229, 255, 0.1); }
 
     input, select {
-      width: 100%; padding: 11px 13px; margin-bottom: 12px; border-radius: 12px;
+      width: 100%; padding: 11px 13px; margin-bottom: 11px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px;
     }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
@@ -67,7 +67,7 @@
     }
     .pill-accent { background: rgba(0, 229, 255, 0.14); color: var(--accent); border-color: rgba(0, 229, 255, 0.4); }
 
-    #tab-ride { position: relative; height: 610px; overflow: hidden; }
+    #tab-ride { position: relative; height: 615px; overflow: hidden; }
     .map-wrap { position: relative; height: 100%; width: 100%; }
     #map { height: 100%; width: 100%; cursor: grab; }
     #map:active { cursor: grabbing; }
@@ -87,7 +87,7 @@
     }
 
     .sheet {
-      position: absolute; bottom: 0; left: 0; right: 0; max-height: 78%; overflow-y: auto;
+      position: absolute; bottom: 0; left: 0; right: 0; max-height: 82%; overflow-y: auto;
       background: var(--card); border-radius: 22px 22px 0 0; border-top: 1px solid var(--border);
       padding: 8px 16px 14px; z-index: 1001; transition: transform 0.3s ease;
     }
@@ -142,22 +142,22 @@
     .promo-row input { margin-bottom: 0; flex: 1; padding: 9px 12px; font-size: 12px; }
     .apply-btn { background: #1E293B; color: var(--accent); border: 1px solid #334155; border-radius: 12px; padding: 0 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .ride-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .ride-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
     .ride-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 12px; border-radius: 14px; border: 1.5px solid transparent; background: var(--bg); cursor: pointer;
+      padding: 8px 11px; border-radius: 14px; border: 1.5px solid transparent; background: var(--bg); cursor: pointer;
     }
     .ride-row.active { border-color: var(--accent); background: rgba(0, 229, 255, 0.08); }
     .ride-left { display: flex; align-items: center; gap: 10px; }
-    .ride-icon { font-size: 20px; width: 28px; text-align: center; }
-    .ride-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .ride-icon { font-size: 19px; width: 26px; text-align: center; }
+    .ride-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
     .tag { font-size: 9px; font-weight: 700; background: rgba(0, 229, 255, 0.16); color: var(--accent); padding: 2px 6px; border-radius: 5px; }
     .ride-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .ride-price { font-size: 15px; font-weight: 800; }
+    .ride-price { font-size: 14.5px; font-weight: 800; }
     .ride-row.active .ride-price { color: var(--accent); }
 
-    .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .meta-row select { margin-bottom: 0; padding: 9px; font-size: 12px; }
+    .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .meta-row select, .meta-row input { margin-bottom: 0; padding: 8px; font-size: 11.5px; }
 
     .btn-accent {
       width: 100%; padding: 13px; border: none; border-radius: 14px;
@@ -187,13 +187,13 @@
       z-index: 2001; display: none; align-items: flex-end; padding: 16px;
     }
     .captain-card { width: 100%; background: #0F172A; border: 1.5px solid var(--accent); border-radius: 20px; padding: 18px; }
-    .captain-head { display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; }
+    .captain-head { display: flex; align-items: center; gap: 12px; margin: 10px 0 12px; }
     .avatar {
       width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #04070E;
       display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 16px;
     }
 
-    .tab-view { padding: 16px; height: 610px; overflow-y: auto; display: none; }
+    .tab-view { padding: 16px; height: 615px; overflow-y: auto; display: none; }
     .wallet-card { background: var(--bg); border: 1px solid var(--accent); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     .wallet-bal { font-size: 30px; font-weight: 900; color: var(--accent); margin-top: 4px; }
     .topup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -207,8 +207,8 @@
 
     .profile-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
     .profile-menu-item {
-      display: flex; justify-content: space-between; align-items: center; padding: 14px 4px;
-      border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; padding: 13px 4px;
+      border-bottom: 1px solid var(--border); font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
     .profile-menu-item:hover { color: var(--accent); }
 
@@ -221,15 +221,27 @@
 </head>
 <body>
   <div class="app">
+    <!-- Auth Screen -->
     <div id="authScreen" class="auth-wrap">
       <div class="brand">SAARTHI</div>
-      <p class="tagline">Move Smarter. Travel Safer. Choose your role to continue.</p>
+      <p class="tagline">Move Smarter. Travel Safer. AI-Powered Mobility.</p>
+
       <div class="role-tabs">
         <div class="role-tab active" data-role="commuter">Be a Commuter</div>
         <div class="role-tab" data-role="saarthi">Be a Saarthi</div>
       </div>
+
       <input id="authName" type="text" placeholder="Full Name" style="display: none;" />
       <input id="authContact" type="text" placeholder="Phone Number or Email" />
+
+      <div id="signupExtraFields" style="display: none;">
+        <div class="role-tabs" style="margin-bottom: 10px;">
+          <div class="role-tab gender-tab active" data-gender="male">Male</div>
+          <div class="role-tab gender-tab" data-gender="female">Female</div>
+        </div>
+        <input id="authEmergency" type="text" placeholder="Emergency Contact No. (for SOS)" />
+      </div>
+
       <div id="saarthiFields" style="display: none;">
         <select id="authMode">
           <option value="Saarthi Moto">Saarthi Moto (Bike)</option>
@@ -239,6 +251,7 @@
         </select>
         <input id="authVehicle" type="text" placeholder="Vehicle Number (e.g. MP09 AB 1234)" />
       </div>
+
       <button id="authBtn" class="btn-accent" type="button">Continue</button>
       <p id="authError" class="error"></p>
       <p style="text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px;">
@@ -247,12 +260,13 @@
       </p>
     </div>
 
+    <!-- Commuter App -->
     <div id="bookingScreen" style="display: none;">
       <div class="app-header">
         <div class="brand" style="font-size: 17px;">SAARTHI</div>
         <div class="header-pills">
-          <span class="pill" id="demandPill">⚡ 1.0x</span>
-          <span class="pill pill-accent" id="walletPill" onclick="switchTab('wallet')">₹346</span>
+          <span class="pill" id="genderBadge">M</span>
+          <span class="pill pill-accent" id="walletPill" onclick="switchTab('wallet')">₹500</span>
         </div>
       </div>
 
@@ -278,7 +292,7 @@
           </div>
 
           <div id="sheetBooking" style="display: none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <div style="font-size:12px; color:var(--muted);" id="routeSummary"></div>
               <button class="pill" onclick="openDestPicker()">Edit</button>
             </div>
@@ -309,7 +323,7 @@
 
             <div class="meta-row">
               <select id="payment">
-                <option value="Saarthi Wallet">👛 Saarthi Wallet</option>
+                <option value="Saarthi Wallet">👛 Auto-Pay (Wallet)</option>
                 <option value="Cash">💵 Cash</option>
                 <option value="UPI">📱 UPI</option>
               </select>
@@ -318,6 +332,15 @@
                 <option value="safety">AI: Safety</option>
                 <option value="quiet">AI: Quiet Cabin</option>
               </select>
+            </div>
+
+            <div class="meta-row">
+              <select id="scheduleType" onchange="toggleScheduleInput()">
+                <option value="now">⚡ Book Now</option>
+                <option value="1hr">🕐 Schedule (+1 Hour)</option>
+                <option value="custom">📅 Pick Date & Time</option>
+              </select>
+              <input id="scheduleTime" type="datetime-local" style="display:none;" />
             </div>
 
             <button id="bookBtn" class="btn-accent" type="button">Book Saarthi Moto • ₹44</button>
@@ -351,7 +374,7 @@
       <div id="tab-wallet" class="tab-view">
         <div class="wallet-card">
           <div style="font-size: 12px; color: var(--muted);">SAARTHI PAY WALLET BALANCE</div>
-          <div class="wallet-bal" id="walletBig">₹346</div>
+          <div class="wallet-bal" id="walletBig">₹500</div>
         </div>
         <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">Quick Top-up</p>
         <div class="topup-grid">
@@ -376,14 +399,21 @@
               <div style="font-size:12px; color:var(--muted);" id="profileContact"></div>
             </div>
           </div>
-          <div style="padding-top:12px; font-size:13px; font-weight:700;">⭐ 4.85 <span style="color:var(--muted); font-weight:500;">My Rating</span></div>
+          <div style="padding-top:10px; font-size:12.5px; font-weight:700;">
+            ⭐ 4.85 My Rating • <span id="profileGender" style="color:var(--accent);"></span>
+          </div>
         </div>
 
-        <div class="profile-menu-item" onclick="switchTab('wallet')"><span>💳 Payment & Wallet</span><span>›</span></div>
-        <div class="profile-menu-item" onclick="switchTab('trips')"><span>🧾 My Rides</span><span>›</span></div>
-        <div class="profile-menu-item" onclick="alert('🛡️ Safety Center: Emergency SOS & Live Trip Share active.')"><span>🛡️ Safety</span><span>›</span></div>
-        <div class="profile-menu-item" onclick="alert('🎁 Refer & Earn: Share code SAARTHI50 for ₹50 off!')"><span>🎁 Refer and Earn</span><span style="color:var(--accent);">Get ₹50 ›</span></div>
-        <div class="profile-menu-item" onclick="alert('🪙 Saarthi Coins: 120 Coins available')"><span>🪙 Saarthi Coins</span><span>120 ›</span></div>
+        <div class="profile-card">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">EMERGENCY CONTACT (FOR SOS)</div>
+          <div style="display:flex; gap:8px;">
+            <input id="profileEmergencyInput" type="text" placeholder="Enter SOS Phone No." style="margin-bottom:0;" />
+            <button class="apply-btn" onclick="saveEmergencyContact()">Save</button>
+          </div>
+        </div>
+
+        <div class="profile-menu-item" onclick="switchTab('wallet')"><span>💳 Payment & Auto-Pay Wallet</span><span>›</span></div>
+        <div class="profile-menu-item" onclick="switchTab('trips')"><span>🧾 My Rides & Scheduled</span><span>›</span></div>
         <div class="profile-menu-item" style="color:#FF6B6B; border-bottom:none;" onclick="logout()"><span>🚪 Logout</span><span>›</span></div>
       </div>
 
@@ -395,6 +425,7 @@
       </div>
     </div>
 
+    <!-- Saarthi (Driver) Dashboard -->
     <div id="driverScreen" style="display: none;">
       <div class="app-header">
         <div class="brand" style="font-size: 17px;">SAARTHI CAPTAIN</div>
@@ -406,9 +437,9 @@
       <div style="padding: 16px; min-height: 520px;">
         <div class="wallet-card" style="margin-bottom: 16px;">
           <div style="font-size: 12px; color: var(--muted);">CAPTAIN PROFILE</div>
-          <div id="driverNameTitle" style="font-size: 18px; font-weight: 800; color: var(--accent); margin-top: 4px;"></div>
+          <div id="driverNameTitle" style="font-size: 17px; font-weight: 800; color: var(--accent); margin-top: 4px;"></div>
         </div>
-        <h3 style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">Incoming Ride Requests</h3>
+        <h3 style="font-size: 14px; color: var(--muted); margin-bottom: 10px;">Incoming & Scheduled Requests</h3>
         <div id="driverRequestsList"></div>
       </div>
     </div>
@@ -416,7 +447,7 @@
     <div id="radarOverlay" class="radar-overlay">
       <div class="radar-circle" id="radarIcon">🏍️</div>
       <div style="font-size: 17px; font-weight: 800; color: var(--accent);">Finding Saarthi...</div>
-      <div style="font-size: 12px; color: var(--muted); margin-top: 6px;">Matching nearest online captain</div>
+      <div style="font-size: 12px; color: var(--muted); margin-top: 6px;" id="radarSubtitle">Matching nearest online captain</div>
     </div>
 
     <div id="captainOverlay" class="captain-overlay">
@@ -428,6 +459,7 @@
     let currentUser = null;
     let isSignup = false;
     let selectedRole = "commuter";
+    let selectedGender = "male";
     let selectedMode = "Saarthi Moto";
     let tripDistanceKm = 3.0;
     let activePromo = "";
@@ -469,7 +501,6 @@
         document.getElementById("pickup").value = label;
         banner.textContent = `📍 ${label}`;
       };
-
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (pos) => setPickupPoint(pos.coords.latitude, pos.coords.longitude, "Current Location"),
@@ -494,10 +525,7 @@
       document.getElementById("savedPlacesPicker").innerHTML = html;
     }
 
-    function toggleFav(idx) {
-      popularPlaces[idx].fav = !popularPlaces[idx].fav;
-      renderPlaces();
-    }
+    function toggleFav(idx) { popularPlaces[idx].fav = !popularPlaces[idx].fav; renderPlaces(); }
 
     function selectSavedPlace(idx) {
       const p = popularPlaces[idx];
@@ -511,10 +539,12 @@
 
     function openDestPicker() { document.getElementById("destPicker").style.display = "flex"; }
     function closeDestPicker() { document.getElementById("destPicker").style.display = "none"; }
+    function pickOnMapMode() { closeDestPicker(); setShutter(true); }
 
-    function pickOnMapMode() {
-      closeDestPicker();
-      setShutter(true);
+    function toggleScheduleInput() {
+      const type = document.getElementById("scheduleType").value;
+      document.getElementById("scheduleTime").style.display = type === "custom" ? "block" : "none";
+      updateModePrices(tripDistanceKm);
     }
 
     function showBookingSheet() {
@@ -533,17 +563,26 @@
       const data = await (await fetch("/api/drivers/online")).json();
       data.drivers.forEach((d) => {
         const icon = L.divIcon({ className: "driver-pin", html: modeIcons[d.mode] || "🚕", iconSize: [24, 24] });
-        const marker = L.marker([d.lat, d.lng], { icon }).addTo(map).bindPopup(`<b>${d.name}</b><br>${d.mode} • ${d.vehicle}<br>⭐ ${d.rating}`);
+        const badge = d.gender === "female" ? "♀ Female" : "♂ Male";
+        const marker = L.marker([d.lat, d.lng], { icon }).addTo(map).bindPopup(`<b>${d.name}</b> (${badge})<br>${d.mode} • ${d.vehicle}<br>⭐ ${d.rating}`);
         driverMarkers.push(marker);
       });
     }
 
-    document.querySelectorAll(".role-tab").forEach((tab) => {
+    document.querySelectorAll(".role-tab[data-role]").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll(".role-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".role-tab[data-role]").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         selectedRole = tab.dataset.role;
         document.getElementById("saarthiFields").style.display = (isSignup && selectedRole === "saarthi") ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll(".gender-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".gender-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedGender = tab.dataset.gender;
       });
     });
 
@@ -551,6 +590,7 @@
       e.preventDefault();
       isSignup = !isSignup;
       document.getElementById("authName").style.display = isSignup ? "block" : "none";
+      document.getElementById("signupExtraFields").style.display = isSignup ? "block" : "none";
       document.getElementById("saarthiFields").style.display = (isSignup && selectedRole === "saarthi") ? "block" : "none";
       document.getElementById("authBtn").textContent = isSignup ? "Create Account" : "Continue";
       document.getElementById("toggleText").textContent = isSignup ? "Already have an account?" : "New to Saarthi?";
@@ -561,13 +601,14 @@
     document.getElementById("authBtn").addEventListener("click", async () => {
       const name = document.getElementById("authName").value.trim();
       const contact = document.getElementById("authContact").value.trim();
+      const emergency_contact = document.getElementById("authEmergency").value.trim();
       const mode = document.getElementById("authMode").value;
       const vehicle = document.getElementById("authVehicle").value.trim();
 
       const res = await fetch(isSignup ? "/api/signup" : "/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, contact, role: selectedRole, mode, vehicle }),
+        body: JSON.stringify({ name, contact, role: selectedRole, gender: selectedGender, emergency_contact, mode, vehicle }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -585,7 +626,7 @@
       document.getElementById("authScreen").style.display = "none";
       if (user.role === "saarthi") {
         document.getElementById("driverScreen").style.display = "block";
-        document.getElementById("driverNameTitle").textContent = `${user.name} (${user.contact})`;
+        document.getElementById("driverNameTitle").textContent = `${user.name} (${user.gender === "female" ? "Female" : "Male"})`;
         loadDriverRequests();
         setInterval(loadDriverRequests, 4000);
       } else {
@@ -593,7 +634,10 @@
         document.getElementById("profileName").textContent = user.name;
         document.getElementById("profileContact").textContent = user.contact;
         document.getElementById("profileAvatar").textContent = user.name[0].toUpperCase();
-        updateWalletUI(user.wallet ?? 346);
+        document.getElementById("profileGender").textContent = user.gender === "female" ? "♀ Female (70% Women AI Match)" : "♂ Male";
+        document.getElementById("genderBadge").textContent = user.gender === "female" ? "♀" : "♂";
+        document.getElementById("profileEmergencyInput").value = user.emergency_contact || "";
+        updateWalletUI(user.wallet ?? 500);
         renderPlaces();
         setTimeout(() => { map.invalidateSize(); detectLocation(); loadOnlineDriversOnMap(); }, 150);
         loadRides();
@@ -601,6 +645,29 @@
     }
 
     function logout() { localStorage.removeItem("saarthi_user"); location.reload(); }
+
+    async function saveEmergencyContact() {
+      const emergency_contact = document.getElementById("profileEmergencyInput").value.trim();
+      const res = await fetch("/api/user/emergency-contact", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contact: currentUser.contact, emergency_contact }),
+      });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error); return; }
+      currentUser.emergency_contact = emergency_contact;
+      localStorage.setItem("saarthi_user", JSON.stringify(currentUser));
+      alert("Emergency contact saved: " + emergency_contact);
+    }
+
+    document.getElementById("sosBtn").addEventListener("click", async () => {
+      const locationText = document.getElementById("pickup").value.trim() || "Indore, MP";
+      const res = await fetch("/api/sos", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contact: currentUser.contact, location: locationText }),
+      });
+      const data = await res.json();
+      alert(res.ok ? `🚨 ${data.message}` : `⚠️ ${data.error}`);
+    });
 
     async function toggleDriverOnline() {
       driverOnline = !driverOnline;
@@ -622,11 +689,10 @@
           <div>
             <div style="font-weight:700;">#${r.ride_id} ${r.mode} • ${r.fare}</div>
             <div style="font-size:11px; color:var(--muted);">${r.pickup} → ${r.dropoff}</div>
-            <div style="font-size:10px; color:var(--accent);">Status: ${r.status} • OTP: ${r.otp}</div>
+            <div style="font-size:10px; color:var(--accent);">Status: ${r.status}${r.scheduled_for ? ` (${r.scheduled_for})` : ""} • OTP: ${r.otp}</div>
           </div>
           <div style="display:flex; gap:6px;">
             <button class="apply-btn" style="padding:6px 10px;" onclick="acceptRide(${r.ride_id})">Accept</button>
-            <button class="apply-btn" style="padding:6px 10px; color:#fff;" onclick="completeTrip(${r.ride_id})">Done</button>
           </div>
         </div>
       `).join("");
@@ -661,7 +727,9 @@
       Object.keys(rates).forEach((mode) => {
         document.getElementById(`price-${mode}`).textContent = `₹${getModePrice(mode, km)}`;
       });
-      document.getElementById("bookBtn").textContent = `Book ${selectedMode} • ₹${getModePrice(selectedMode, km)}`;
+      const schedType = document.getElementById("scheduleType").value;
+      const prefix = schedType === "now" ? "Book" : "Schedule";
+      document.getElementById("bookBtn").textContent = `${prefix} ${selectedMode} • ₹${getModePrice(selectedMode, km)}`;
     }
 
     function switchTab(tab) {
@@ -680,7 +748,6 @@
       document.getElementById("walletBig").textContent = `₹${amount}`;
     }
 
-    document.getElementById("sosBtn").addEventListener("click", () => alert("🚨 SOS Alert Triggered! Live location shared with your emergency contacts."));
     document.getElementById("applyPromoBtn").addEventListener("click", () => {
       activePromo = document.getElementById("promo").value.trim().toUpperCase();
       updateModePrices(tripDistanceKm);
@@ -775,20 +842,33 @@
       const dropoff = document.getElementById("dropoff").value.trim();
       const preference = document.getElementById("preference").value;
       const payment = document.getElementById("payment").value;
+      const schedType = document.getElementById("scheduleType").value;
       const err = document.getElementById("errorMsg");
+
+      let scheduled_for = "";
+      if (schedType === "1hr") {
+        const dt = new Date(Date.now() + 60 * 60 * 1000);
+        scheduled_for = dt.toISOString().slice(0, 16);
+      } else if (schedType === "custom") {
+        scheduled_for = document.getElementById("scheduleTime").value;
+      }
 
       if (!pickup || !dropoff) { err.textContent = "Please select pickup and drop-off."; err.style.display = "block"; return; }
       err.style.display = "none";
 
       await loadOnlineDriversOnMap();
       document.getElementById("radarIcon").textContent = modeIcons[selectedMode] || "🏍️";
+      document.getElementById("radarSubtitle").textContent = currentUser.gender === "female"
+        ? "AI prioritizing female captains (70% safety rule)"
+        : "Matching nearest online captain";
       document.getElementById("radarOverlay").style.display = "flex";
 
       const response = await fetch("/api/book-ride", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          user_contact: currentUser.contact, pickup, dropoff, mode: selectedMode, preference, payment, promo: activePromo, distance_km: tripDistanceKm,
+          user_contact: currentUser.contact, pickup, dropoff, mode: selectedMode,
+          preference, payment, promo: activePromo, distance_km: tripDistanceKm, scheduled_for,
         }),
       });
       const data = await response.json();
@@ -796,35 +876,55 @@
       setTimeout(() => {
         document.getElementById("radarOverlay").style.display = "none";
         if (!response.ok) { err.textContent = data.error; err.style.display = "block"; return; }
-        if (data.wallet !== null) updateWalletUI(data.wallet);
+
+        const statusHeading = data.status === "Scheduled"
+          ? `SCHEDULED: ${data.scheduled_for.replace("T", " ")}`
+          : `CAPTAIN ASSIGNED • ${data.eta}`;
+        const payNote = data.auto_pay
+          ? `Auto-Pay (${data.fare}) will deduct from Wallet when you tap Complete Ride.`
+          : `Pay ${data.fare} via ${data.payment}`;
 
         document.getElementById("captainCardContent").innerHTML = `
           <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--accent); font-weight:700;">
-            <span>CAPTAIN ASSIGNED • ${data.eta}</span>
+            <span>${statusHeading}</span>
             <span>OTP: ${data.otp}</span>
           </div>
           <div class="captain-head">
             <div class="avatar">${data.driver[0]}</div>
             <div>
-              <div style="font-size:16px; font-weight:800;">${data.driver}</div>
+              <div style="font-size:16px; font-weight:800;">${data.driver} (${data.driver_gender === "female" ? "♀" : "♂"})</div>
               <div style="font-size:12px; color:var(--muted);">${data.mode} • ${data.vehicle} • ${data.fare}</div>
             </div>
           </div>
-          <div style="font-size:11px; color:var(--accent); margin-bottom:14px;">AI Match: ${data.ai_reason}</div>
-          <button class="btn-accent" onclick="completeTrip(${data.ride_id})">Complete Trip</button>
+          <div style="font-size:11px; color:var(--accent); margin-bottom:6px;">AI Match: ${data.ai_reason}</div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:14px;">${payNote}</div>
+          <button class="btn-accent" onclick="confirmCompleteAndPay(${data.ride_id}, '${data.fare}', ${data.auto_pay})">
+            Complete Ride ${data.auto_pay ? '& Auto-Pay' : ''}
+          </button>
         `;
         document.getElementById("captainOverlay").style.display = "flex";
         loadRides();
-      }, 2200);
+      }, 2000);
     });
 
-    async function completeTrip(rideId) {
-      await fetch(`/api/rides/${rideId}/status`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: "Completed" }),
+    async function confirmCompleteAndPay(rideId, fareLabel, isAutoPay) {
+      const msg = isAutoPay
+        ? `Ride reached destination! Tap OK to auto-deduct ${fareLabel} from your Saarthi Wallet.`
+        : `Ride reached destination! Tap OK to mark ride as Completed.`;
+      if (!confirm(msg)) return;
+
+      const res = await fetch(`/api/rides/${rideId}/complete-autopay`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirmed: true }),
       });
+      const data = await res.json();
+      if (!res.ok) { alert(data.error); return; }
+
+      if (data.wallet !== null) updateWalletUI(data.wallet);
       document.getElementById("captainOverlay").style.display = "none";
+      alert(data.message);
       loadRides();
-      if (currentUser.role === "saarthi") loadDriverRequests();
     }
 
     async function topUpWallet(amount) {
@@ -845,9 +945,11 @@
           <div>
             <div style="font-weight:700;">${r.mode} • ${r.status}</div>
             <div style="font-size:11px; color:var(--muted);">${r.pickup} → ${r.dropoff}</div>
+            ${r.scheduled_for ? `<div style="font-size:10px; color:var(--accent);">Scheduled: ${r.scheduled_for.replace("T", " ")}</div>` : ""}
           </div>
-          <div>
+          <div style="display:flex; align-items:center;">
             <span style="color:var(--accent); font-weight:700;">${r.fare}</span>
+            ${r.status !== "Completed" ? `<button class="apply-btn" style="padding:3px 7px; font-size:10px; margin-left:6px;" onclick="confirmCompleteAndPay(${r.ride_id}, '${r.fare}', ${r.auto_pay === 1})">Complete</button>` : ""}
             <button class="cancel-btn" onclick="cancelRide(${r.ride_id})">Cancel</button>
           </div>
         </div>
