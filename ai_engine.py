@@ -1,3 +1,4 @@
+import random
 from datetime import datetime
 
 RATES = {
@@ -39,11 +40,35 @@ def predict_trip(mode, distance_km, promo_code=""):
     }
 
 
-def match_driver(drivers_list, mode, preference="fastest"):
-    """AI driver-matching engine using live online drivers from SQLite."""
+def match_driver(drivers_list, mode, preference="fastest", commuter_gender="male"):
+    """
+    AI driver-matching engine.
+    If the commuter is female, prioritizes female captains with 70% probability.
+    """
     candidates = [d for d in drivers_list if d["mode"] == mode] or drivers_list
     if not candidates:
-        return {"name": "Saarthi Captain", "vehicle": "MP09 XX 0000", "rating": 4.8, "safety": 95, "distance_km": 1.0}, "3 mins", "Default match"
+        return (
+            {"name": "Saarthi Captain", "vehicle": "MP09 XX 0000", "gender": "female", "rating": 4.8, "safety": 95, "distance_km": 1.0},
+            "3 mins",
+            "Default match",
+        )
+
+    female_drivers = [d for d in candidates if d.get("gender", "male").lower() == "female"]
+    male_drivers = [d for d in candidates if d.get("gender", "male").lower() != "female"]
+
+    safety_note = ""
+    if commuter_gender.lower() == "female" and female_drivers:
+        if male_drivers:
+            if random.random() < 0.70:
+                pool = female_drivers
+                safety_note = "AI Women-Priority Match (70% rule) • "
+            else:
+                pool = male_drivers
+        else:
+            pool = female_drivers
+            safety_note = "AI Women-Priority Match • "
+    else:
+        pool = candidates
 
     def score(d):
         dist = d.get("distance_km", 1.0)
@@ -53,8 +78,9 @@ def match_driver(drivers_list, mode, preference="fastest"):
             return d["safety"] + (d["rating"] * 5) - dist
         return (15 if d.get("quiet") else 0) + (d["rating"] * 3) - dist
 
-    best = max(candidates, key=score)
+    best = max(pool, key=score)
     dist = best.get("distance_km", 1.0)
     eta = f"{max(2, round(dist * 3))} mins"
-    reason = f"{best['rating']}★ • {best['safety']}% safety • {dist} km away"
+    gender_label = "Female" if best.get("gender", "male").lower() == "female" else "Male"
+    reason = f"{safety_note}{gender_label} captain • {best['rating']}★ • {best['safety']}% safety • {dist} km away"
     return best, eta, reason
